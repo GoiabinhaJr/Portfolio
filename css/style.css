@@ -1,0 +1,100 @@
+:root{
+  --ceu:#79b8ff; --grama:#5da130; --grama-esc:#3f7a1e; --terra:#7a4b2a; --terra-esc:#5a3519;
+  --pedra:#8b8b8b; --pedra-esc:#555; --pedra-cl:#c6c6c6; --ouro:#ffd23f; --xp:#7fff3f;
+  --texto:#fff; --sombra:#3f3f3f;
+  --fonte:"Press Start 2P","Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(var(--ceu) 0,#b9dcff 100%) fixed;color:var(--texto);font-family:var(--fonte);font-size:12px;line-height:2;overflow-x:hidden;position:relative}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+img{max-width:100%;display:block;image-rendering:pixelated}
+a:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+h1,h2,h3{text-shadow:3px 3px 0 var(--sombra);font-weight:normal}
+
+/* nuvens */
+.nuvem{position:fixed;width:140px;height:40px;background:#fff;opacity:.85;box-shadow:30px -20px 0 #fff,70px -10px 0 #fff;z-index:0;animation:nuvem 60s linear infinite}
+.n1{top:15%;left:-200px}
+.n2{top:40%;left:-200px;animation-duration:90s;animation-delay:-30s;transform:scale(.7)}
+main,.topo,.rodape{position:relative;z-index:1}
+
+/* topo / hotbar */
+.topo{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;padding:.7rem 4%;background:var(--grama);border-bottom:8px solid var(--terra);box-shadow:0 4px 0 var(--terra-esc)}
+.logo{text-shadow:2px 2px 0 var(--sombra);font-size:13px}
+.hotbar{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center}
+.hotbar a{display:flex;flex-direction:column;align-items:center;gap:.2rem;min-width:70px;padding:.4rem .5rem;background:#8b8b8b;border:3px solid;border-color:#c6c6c6 #373737 #373737 #c6c6c6;font-size:8px;transition:transform .2s,background .2s}
+.hotbar a i{font-size:15px}
+.hotbar a:hover,.hotbar a:focus{background:#a8a8a8;transform:translateY(-4px);border-color:var(--ouro)}
+
+/* botão estilo minecraft */
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.2rem;background:var(--pedra);border:3px solid;border-color:var(--pedra-cl) var(--pedra-esc) var(--pedra-esc) var(--pedra-cl);box-shadow:0 0 0 3px #000;text-shadow:2px 2px 0 var(--sombra);transition:transform .2s,background .2s,color .2s}
+.btn:hover,.btn:focus{background:#6f7fcf;color:#ffffa0;transform:translateY(-3px)}
+.btn:active{transform:translateY(1px)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:2rem;padding:4rem 4% 3rem;max-width:1100px;margin:0 auto}
+.nivel{color:var(--xp);text-shadow:2px 2px 0 var(--sombra)}
+h1{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.3;margin:.8rem 0;animation:entrada .8s steps(8) both}
+.frase{color:var(--ouro);text-shadow:2px 2px 0 var(--sombra)}
+.cursor{animation:piscar 1s steps(1) infinite}
+.xp{height:16px;margin:1.2rem 0;background:#222;border:3px solid #000;max-width:360px}
+.xp-barra{height:100%;width:66%;background:var(--xp);box-shadow:inset 0 -4px 0 #4fc21b;animation:xp 2s steps(12) both}
+.sub{text-shadow:2px 2px 0 var(--sombra);margin-bottom:1.5rem}
+.botoes{display:flex;gap:1.2rem;flex-wrap:wrap}
+.moldura{justify-self:center;padding:10px;background:var(--terra);border:4px solid var(--terra-esc);box-shadow:0 0 0 4px #000;animation:flutuar 3s steps(6) infinite}
+.avatar{width:100%;max-width:300px;aspect-ratio:1;object-fit:cover;background:#121922}
+
+/* seções */
+.secao{max-width:1100px;margin:0 auto;padding:2.5rem 4%}
+.secao h2{font-size:clamp(.95rem,3vw,1.3rem);margin-bottom:1.5rem;line-height:1.6}
+.secao h2 i{color:var(--ouro);margin-right:.6rem}
+.bloco{background:var(--pedra);border:4px solid;border-color:var(--pedra-cl) var(--pedra-esc) var(--pedra-esc) var(--pedra-cl);box-shadow:0 0 0 4px #000;transition:transform .25s,box-shadow .25s}
+.bloco:hover{transform:translateY(-6px);box-shadow:0 0 0 4px var(--ouro)}
+.livro{padding:1.5rem;background:#e8d9a8;color:#3b2a14;border-color:#f6ecc7 #9c7a3c #9c7a3c #f6ecc7}
+.livro:hover{transform:none;box-shadow:0 0 0 4px #000}
+.livro p+p{margin-top:1rem}
+.livro strong{color:#7a2d0c}
+.conquistas{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.8rem}
+.conquistas li{padding:.7rem 1rem;background:#222;border:3px solid #000;border-left:6px solid var(--ouro);text-shadow:2px 2px 0 #000;font-size:10px}
+.conquistas i{color:var(--ouro);margin-right:.5rem}
+
+/* inventário */
+.inventario{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;padding:1rem;background:#c6c6c6;border:4px solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 4px #000}
+.inventario li{display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:1.2rem .5rem;background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737;font-size:9px;text-align:center;transition:background .2s,transform .2s}
+.inventario i{font-size:2rem;color:#fff;text-shadow:3px 3px 0 var(--sombra);transition:color .2s,transform .2s}
+.inventario li:hover{background:#a8a8a8;transform:scale(1.06)}
+.inventario li:hover i{color:var(--ouro);animation:flutuar 1s steps(4) infinite}
+
+/* projetos */
+.grid-projetos{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:2rem}
+.projeto{display:flex;flex-direction:column;overflow:hidden}
+.projeto img{width:100%;height:180px;object-fit:cover;border-bottom:4px solid #000}
+.info{padding:1.1rem}
+.info h3{color:var(--ouro);font-size:12px;line-height:1.6;margin-bottom:.5rem}
+.info p{font-size:10px;text-shadow:1px 1px 0 var(--sombra)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.tags span{padding:.2rem .5rem;background:#222;border:2px solid #000;color:var(--xp);font-size:8px}
+
+/* contato */
+.chamada{margin-bottom:1.3rem;padding:.8rem 1rem;background:rgba(0,0,0,.6);text-shadow:2px 2px 0 #000}
+.redes{display:flex;flex-wrap:wrap;gap:1.4rem}
+.redes i{font-size:1.1rem}
+
+.rodape{margin-top:2rem;padding:1.8rem 4%;text-align:center;background:var(--terra);border-top:8px solid var(--grama);font-size:9px;text-shadow:2px 2px 0 #000}
+
+@keyframes piscar{50%{opacity:0}}
+@keyframes flutuar{50%{transform:translateY(-10px)}}
+@keyframes entrada{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes xp{from{width:0}}
+@keyframes nuvem{to{left:110%}}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:2.5rem}
+  .xp{margin-inline:auto}
+  .botoes{justify-content:center}
+  .moldura{order:-1;max-width:240px}
+  .topo{justify-content:center}
+  body{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
